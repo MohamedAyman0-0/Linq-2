@@ -54,6 +54,14 @@ namespace Linq_2
             Console.WriteLine(numsA.Count(n => n % 2 == 1));
             #endregion
 
+            #region Aggregate Q2: Customers and how many orders each has
+            Console.WriteLine("\nAggregate Q2: Customers & order counts");
+            customers.Select(c => new { c.CustomerName, c.Region, Orders = c.Orders.Length })
+                     .ToList()
+                     .ForEach(c => Console.WriteLine($"{c.CustomerName} | Region: {c.Region} | Orders: {c.Orders}"));
+            #endregion
+
+
         }
     }
 }
