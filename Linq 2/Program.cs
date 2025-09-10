@@ -170,7 +170,13 @@ namespace Linq_2
                     .ToList()
                     .ForEach(Console.WriteLine);
             #endregion
-
+            #region Set Q5: Last three characters in each customer & product name
+            Console.WriteLine("\nSet Q5: Last 3 characters of all customer & product names");
+            products.Select(p => p.ProductName[^3..])
+                    .Concat(customers.Select(c => c.CustomerName[^3..]))
+                    .ToList()
+                    .ForEach(Console.WriteLine);
+            #endregion
 
 
 
