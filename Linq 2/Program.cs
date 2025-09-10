@@ -194,7 +194,11 @@ namespace Linq_2
                      .ToList()
                      .ForEach(x => Console.WriteLine($"{x.CustomerName} | Region: {x.Region} | OrderID: {x.OrderID}"));
             #endregion
-
+            int[] numbers = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            #region Partition Q3: Return elements until number < position
+            Console.WriteLine("\nPartition Q3: Until number < position");
+            numbers.TakeWhile((n, idx) => n >= idx).ToList().ForEach(Console.WriteLine);
+            #endregion
         }
     }
 }
