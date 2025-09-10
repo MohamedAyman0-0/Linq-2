@@ -138,6 +138,18 @@ namespace Linq_2
                 foreach (var p in g.Prods) Console.WriteLine($"   {p}");
             }
             #endregion
+            #region Aggregate Q14: Average price of each category's products
+            Console.WriteLine("\nAggregate Q14: Average price per category");
+            products.GroupBy(p => p.Category)
+                    .Select(g => new { g.Key, AvgPrice = g.Average(p => p.UnitPrice) })
+                    .ToList()
+                    .ForEach(g => Console.WriteLine($"{g.Key} - {g.AvgPrice}"));
+            #endregion
+           
+
+
+
+
 
         }
     }
