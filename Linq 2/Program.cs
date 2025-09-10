@@ -207,6 +207,10 @@ namespace Linq_2
             Console.WriteLine("\nPartition Q5: From first less than position");
             numbers.SkipWhile((n, idx) => n >= idx).ToList().ForEach(Console.WriteLine);
             #endregion
+            #region Quantifier Q1: Any dictionary word contains 'ei'
+            Console.WriteLine("\nQuantifier Q1: Any dictionary word contains 'ei'");
+            Console.WriteLine(words.Any(w => w.Contains("ei")));
+            #endregion
         }
     }
 }
