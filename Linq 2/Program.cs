@@ -37,6 +37,12 @@ namespace Linq_2
             Console.WriteLine("\nElement Q1: First product out of stock");
             Console.WriteLine(products.First(p => p.UnitsInStock == 0));
             #endregion
+            #region Element Q2: First product whose Price > 1000, else null
+            Console.WriteLine("\nElement Q2: First product price > 1000 or null");
+            var firstExpensive = products.FirstOrDefault(p => p.UnitPrice > 1000);
+            Console.WriteLine(firstExpensive?.ToString() ?? "null");
+            #endregion
+
 
         }
     }
