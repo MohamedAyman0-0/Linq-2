@@ -186,7 +186,14 @@ namespace Linq_2
                      .ToList()
                      .ForEach(x => Console.WriteLine($"{x.CustomerName} | Region: {x.Region} | OrderID: {x.OrderID}"));
             #endregion
-
+            #region Partition Q2: All but first 2 orders from customers in Washington
+            Console.WriteLine("\nPartition Q2: All but first 2 orders from WA customers");
+            customers.Where(c => c.Region == "WA")
+                     .SelectMany(c => c.Orders, (c, o) => new { c.CustomerName, c.Region, o.OrderID })
+                     .Skip(2)
+                     .ToList()
+                     .ForEach(x => Console.WriteLine($"{x.CustomerName} | Region: {x.Region} | OrderID: {x.OrderID}"));
+            #endregion
 
         }
     }
