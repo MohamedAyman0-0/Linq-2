@@ -163,6 +163,13 @@ namespace Linq_2
                     .ToList()
                     .ForEach(Console.WriteLine);
             #endregion
+            #region Set Q4: Product first letters not in customer names
+            Console.WriteLine("\nSet Q4: Product first letters not in customers");
+            products.Select(p => p.ProductName[0])
+                    .Except(customers.Select(c => c.CustomerName[0]))
+                    .ToList()
+                    .ForEach(Console.WriteLine);
+            #endregion
 
 
 
