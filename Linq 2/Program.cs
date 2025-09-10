@@ -156,6 +156,13 @@ namespace Linq_2
                     .ToList()
                     .ForEach(Console.WriteLine);
             #endregion
+            #region Set Q3: Common first letters from product and customer names
+            Console.WriteLine("\nSet Q3: Common first letters");
+            products.Select(p => p.ProductName[0])
+                    .Intersect(customers.Select(c => c.CustomerName[0]))
+                    .ToList()
+                    .ForEach(Console.WriteLine);
+            #endregion
 
 
 
