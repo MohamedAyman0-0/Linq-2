@@ -33,7 +33,10 @@ namespace Linq_2
                      .ToList()
                      .ForEach(x => Console.WriteLine($"{x.index} - {x.name}"));
             #endregion
-
+            #region Element Q1: Get first product out of stock
+            Console.WriteLine("\nElement Q1: First product out of stock");
+            Console.WriteLine(products.First(p => p.UnitsInStock == 0));
+            #endregion
 
         }
     }
