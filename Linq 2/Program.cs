@@ -83,7 +83,10 @@ namespace Linq_2
             Console.WriteLine("\nAggregate Q6: Shortest word length");
             Console.WriteLine(words.Min(w => w.Length));
             #endregion
-
+            #region Aggregate Q7: Length of longest word in dictionary
+            Console.WriteLine("\nAggregate Q7: Longest word length");
+            Console.WriteLine(words.Max(w => w.Length));
+            #endregion
         }
     }
 }
