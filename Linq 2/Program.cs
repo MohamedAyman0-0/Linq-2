@@ -126,6 +126,19 @@ namespace Linq_2
                     .ToList()
                     .ForEach(g => Console.WriteLine($"{g.Key} - {g.MaxPrice}"));
             #endregion
+            #region Aggregate Q13: Products with most expensive price in each category
+            Console.WriteLine("\nAggregate Q13: Products with most expensive price per category");
+            var maxPriceGroups = from p in products
+                                 group p by p.Category into g
+                                 let maxP = g.Max(p => p.UnitPrice)
+                                 select new { g.Key, Prods = g.Where(p => p.UnitPrice == maxP) };
+            foreach (var g in maxPriceGroups)
+            {
+                Console.WriteLine(g.Key);
+                foreach (var p in g.Prods) Console.WriteLine($"   {p}");
+            }
+            #endregion
+
         }
     }
 }
