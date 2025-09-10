@@ -18,6 +18,12 @@ namespace Linq_2
                     .ToList().ForEach(Console.WriteLine);
             #endregion
 
+
+            #region Restriction  Q2: Products in stock and cost more than 3.00 per unit
+            Console.WriteLine("\nQ2: Products in stock & price > 3.00");
+            products.Where(p => p.UnitsInStock > 0 && p.UnitPrice > 3.00M)
+                    .ToList().ForEach(Console.WriteLine);
+            #endregion
         }
     }
 }
