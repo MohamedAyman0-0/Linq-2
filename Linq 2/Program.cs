@@ -199,6 +199,11 @@ namespace Linq_2
             Console.WriteLine("\nPartition Q3: Until number < position");
             numbers.TakeWhile((n, idx) => n >= idx).ToList().ForEach(Console.WriteLine);
             #endregion
+            #region Partition Q4: Elements from first divisible by 3
+            Console.WriteLine("\nPartition Q4: From first divisible by 3");
+            numbers.SkipWhile(n => n % 3 != 0).ToList().ForEach(Console.WriteLine);
+            #endregion
+
         }
     }
 }
