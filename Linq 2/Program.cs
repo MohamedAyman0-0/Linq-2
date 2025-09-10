@@ -203,7 +203,10 @@ namespace Linq_2
             Console.WriteLine("\nPartition Q4: From first divisible by 3");
             numbers.SkipWhile(n => n % 3 != 0).ToList().ForEach(Console.WriteLine);
             #endregion
-
+            #region Partition Q5: Elements from first less than position
+            Console.WriteLine("\nPartition Q5: From first less than position");
+            numbers.SkipWhile((n, idx) => n >= idx).ToList().ForEach(Console.WriteLine);
+            #endregion
         }
     }
 }
