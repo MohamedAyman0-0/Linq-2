@@ -42,6 +42,11 @@ namespace Linq_2
             var firstExpensive = products.FirstOrDefault(p => p.UnitPrice > 1000);
             Console.WriteLine(firstExpensive?.ToString() ?? "null");
             #endregion
+            #region Element Q3: Retrieve the second number greater than 5
+            Console.WriteLine("\nElement Q3: Second number > 5");
+            int[] numsE = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            Console.WriteLine(numsE.Where(n => n > 5).Skip(1).First());
+            #endregion
 
 
         }
