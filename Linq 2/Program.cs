@@ -145,7 +145,10 @@ namespace Linq_2
                     .ToList()
                     .ForEach(g => Console.WriteLine($"{g.Key} - {g.AvgPrice}"));
             #endregion
-           
+            #region Set Q1: Unique category names from Product List
+            Console.WriteLine("\nSet Q1: Unique categories");
+            products.Select(p => p.Category).Distinct().ToList().ForEach(Console.WriteLine);
+            #endregion
 
 
 
