@@ -60,6 +60,13 @@ namespace Linq_2
                      .ToList()
                      .ForEach(c => Console.WriteLine($"{c.CustomerName} | Region: {c.Region} | Orders: {c.Orders}"));
             #endregion
+            #region Aggregate Q3: Categories and how many products each has
+            Console.WriteLine("\nAggregate Q3: Categories & product counts");
+            products.GroupBy(p => p.Category)
+                    .Select(g => new { g.Key, Count = g.Count() })
+                    .ToList()
+                    .ForEach(g => Console.WriteLine($"{g.Key} - {g.Count}"));
+            #endregion
 
 
         }
