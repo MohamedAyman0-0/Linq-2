@@ -47,7 +47,12 @@ namespace Linq_2
             int[] numsE = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
             Console.WriteLine(numsE.Where(n => n > 5).Skip(1).First());
             #endregion
+            int[] numsA = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
 
+            #region Aggregate Q1: Count odd numbers
+            Console.WriteLine("\nAggregate Q1: Number of odd numbers");
+            Console.WriteLine(numsA.Count(n => n % 2 == 1));
+            #endregion
 
         }
     }
