@@ -99,6 +99,13 @@ namespace Linq_2
                     .ToList()
                     .ForEach(g => Console.WriteLine($"{g.Key} - {g.Stock}"));
             #endregion
+            #region Aggregate Q10: Cheapest price among each category's products
+            Console.WriteLine("\nAggregate Q10: Cheapest price per category");
+            products.GroupBy(p => p.Category)
+                    .Select(g => new { g.Key, MinPrice = g.Min(p => p.UnitPrice) })
+                    .ToList()
+                    .ForEach(g => Console.WriteLine($"{g.Key} - {g.MinPrice}"));
+            #endregion
         }
     }
 }
