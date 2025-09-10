@@ -211,6 +211,14 @@ namespace Linq_2
             Console.WriteLine("\nQuantifier Q1: Any dictionary word contains 'ei'");
             Console.WriteLine(words.Any(w => w.Contains("ei")));
             #endregion
+            #region Quantifier Q2: Categories with at least one product out of stock
+            Console.WriteLine("\nQuantifier Q2: Categories with at least one product out of stock");
+            products.GroupBy(p => p.Category)
+                    .Where(g => g.Any(p => p.UnitsInStock == 0))
+                    .Select(g => g.Key)
+                    .ToList()
+                    .ForEach(Console.WriteLine);
+            #endregion
         }
     }
 }
