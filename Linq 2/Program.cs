@@ -219,6 +219,15 @@ namespace Linq_2
                     .ToList()
                     .ForEach(Console.WriteLine);
             #endregion
+
+            #region Quantifier Q3: Categories with all products in stock
+            Console.WriteLine("\nQuantifier Q3: Categories with all products in stock");
+            products.GroupBy(p => p.Category)
+                    .Where(g => g.All(p => p.UnitsInStock > 0))
+                    .Select(g => g.Key)
+                    .ToList()
+                    .ForEach(Console.WriteLine);
+            #endregion
         }
     }
 }
