@@ -72,6 +72,12 @@ namespace Linq_2
             Console.WriteLine("\nAggregate Q4: Total of numbers");
             Console.WriteLine(numsA.Sum());
             #endregion
+
+            #region Aggregate Q5: Total characters in dictionary_english.txt
+            Console.WriteLine("\nAggregate Q5: Total characters in dictionary");
+            Console.WriteLine(words.Sum(w => w.Length));
+            #endregion
+
         }
     }
 }
