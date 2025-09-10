@@ -149,6 +149,13 @@ namespace Linq_2
             Console.WriteLine("\nSet Q1: Unique categories");
             products.Select(p => p.Category).Distinct().ToList().ForEach(Console.WriteLine);
             #endregion
+            #region Set Q2: Unique first letters from product and customer names
+            Console.WriteLine("\nSet Q2: Unique first letters from products & customers");
+            products.Select(p => p.ProductName[0])
+                    .Union(customers.Select(c => c.CustomerName[0]))
+                    .ToList()
+                    .ForEach(Console.WriteLine);
+            #endregion
 
 
 
