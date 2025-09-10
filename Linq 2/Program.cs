@@ -68,7 +68,10 @@ namespace Linq_2
                     .ForEach(g => Console.WriteLine($"{g.Key} - {g.Count}"));
             #endregion
 
-
+            #region Aggregate Q4: Get the total of the numbers in an array
+            Console.WriteLine("\nAggregate Q4: Total of numbers");
+            Console.WriteLine(numsA.Sum());
+            #endregion
         }
     }
 }
