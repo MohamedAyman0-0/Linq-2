@@ -87,6 +87,12 @@ namespace Linq_2
             Console.WriteLine("\nAggregate Q7: Longest word length");
             Console.WriteLine(words.Max(w => w.Length));
             #endregion
+
+            #region Aggregate Q8: Average length of words in dictionary
+            Console.WriteLine("\nAggregate Q8: Average word length");
+            Console.WriteLine(words.Average(w => w.Length));
+            #endregion
+
         }
     }
 }
