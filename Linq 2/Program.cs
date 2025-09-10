@@ -78,6 +78,12 @@ namespace Linq_2
             Console.WriteLine(words.Sum(w => w.Length));
             #endregion
 
+
+            #region Aggregate Q6: Length of shortest word in dictionary
+            Console.WriteLine("\nAggregate Q6: Shortest word length");
+            Console.WriteLine(words.Min(w => w.Length));
+            #endregion
+
         }
     }
 }
