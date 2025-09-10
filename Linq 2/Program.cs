@@ -178,7 +178,14 @@ namespace Linq_2
                     .ForEach(Console.WriteLine);
             #endregion
 
-
+            #region Partition Q1: First 3 orders from customers in Washington
+            Console.WriteLine("\nPartition Q1: First 3 orders from WA customers");
+            customers.Where(c => c.Region == "WA")
+                     .SelectMany(c => c.Orders, (c, o) => new { c.CustomerName, c.Region, o.OrderID })
+                     .Take(3)
+                     .ToList()
+                     .ForEach(x => Console.WriteLine($"{x.CustomerName} | Region: {x.Region} | OrderID: {x.OrderID}"));
+            #endregion
 
 
         }
