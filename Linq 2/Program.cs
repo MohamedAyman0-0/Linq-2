@@ -106,6 +106,20 @@ namespace Linq_2
                     .ToList()
                     .ForEach(g => Console.WriteLine($"{g.Key} - {g.MinPrice}"));
             #endregion
+
+            #region Aggregate Q11: Products with cheapest price in each category
+            Console.WriteLine("\nAggregate Q11: Products with cheapest price per category");
+            var minPriceGroups = from p in products
+                                 group p by p.Category into g
+                                 let minP = g.Min(p => p.UnitPrice)
+                                 select new { g.Key, Prods = g.Where(p => p.UnitPrice == minP) };
+            foreach (var g in minPriceGroups)
+            {
+                Console.WriteLine(g.Key);
+                foreach (var p in g.Prods) Console.WriteLine($"   {p}");
+            }
+            #endregion
+
         }
     }
 }
