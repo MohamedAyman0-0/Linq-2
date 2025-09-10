@@ -92,7 +92,13 @@ namespace Linq_2
             Console.WriteLine("\nAggregate Q8: Average word length");
             Console.WriteLine(words.Average(w => w.Length));
             #endregion
-
+            #region Aggregate Q9: Total units in stock for each categoryA
+            Console.WriteLine("\nAggregate Q9: Units in stock per category");
+            products.GroupBy(p => p.Category)
+                    .Select(g => new { g.Key, Stock = g.Sum(p => p.UnitsInStock) })
+                    .ToList()
+                    .ForEach(g => Console.WriteLine($"{g.Key} - {g.Stock}"));
+            #endregion
         }
     }
 }
