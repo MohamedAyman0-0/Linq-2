@@ -24,6 +24,17 @@ namespace Linq_2
             products.Where(p => p.UnitsInStock > 0 && p.UnitPrice > 3.00M)
                     .ToList().ForEach(Console.WriteLine);
             #endregion
+
+            #region Restriction Q3: Digits whose name is shorter than their value
+            Console.WriteLine("\nQ3: Digits whose name length < value");
+            string[] digitsArr = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" };
+            digitsArr.Select((name, index) => new { index, name })
+                     .Where(x => x.name.Length < x.index)
+                     .ToList()
+                     .ForEach(x => Console.WriteLine($"{x.index} - {x.name}"));
+            #endregion
+
+
         }
     }
 }
