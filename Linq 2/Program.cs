@@ -119,7 +119,13 @@ namespace Linq_2
                 foreach (var p in g.Prods) Console.WriteLine($"   {p}");
             }
             #endregion
-
+            #region Aggregate Q12: Most expensive price among each category's products
+            Console.WriteLine("\nAggregate Q12: Most expensive price per category");
+            products.GroupBy(p => p.Category)
+                    .Select(g => new { g.Key, MaxPrice = g.Max(p => p.UnitPrice) })
+                    .ToList()
+                    .ForEach(g => Console.WriteLine($"{g.Key} - {g.MaxPrice}"));
+            #endregion
         }
     }
 }
